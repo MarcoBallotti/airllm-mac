@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AirLLM</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="currentColor"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.8-1.4-1.8-3.1-2.2.8a7.5 7.5 0 0 0-2.6-1.5L14.2 3h-3.6l-.4 2.3a7.5 7.5 0 0 0-2.6 1.5l-2.2-.8-1.8 3.1 1.8 1.4a7.6 7.6 0 0 0 0 3l-1.8 1.4 1.8 3.1 2.2-.8a7.5 7.5 0 0 0 2.6 1.5l.4 2.3h3.6l.4-2.3a7.5 7.5 0 0 0 2.6-1.5l2.2.8 1.8-3.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-compose" viewBox="0 0 24 24"><path d="M11 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17.6 3.6a2 2 0 0 1 2.8 2.8L12 14.8l-3.6.8.8-3.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4.8c0-.7.6-1.3 1.3-1.3h2.4c.7 0 1.3.6 1.3 1.3v1.7M6.5 6.5l.8 12a1.8 1.8 0 0 0 1.8 1.7h5.8a1.8 1.8 0 0 0 1.8-1.7l.8-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.6l2 2h7.4a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.5 4.5h6v6M19.5 4.5 11 13M17.5 14v4a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 6.8a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10-7.5 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-eject" viewBox="0 0 24 24"><path d="M12 5 5.5 13h13z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5.5 18h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5M12 7.6v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="tint" aria-hidden="true"></div>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-top pywebview-drag-region"></div>
+    <div class="brand pywebview-drag-region">
+      <img src="icon.png" alt="" class="brand-icon">
+      <div>
+        <div class="brand-name">AirLLM</div>
+        <div class="brand-sub" id="engineLine">No model loaded</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="chat"><svg><use href="#i-chat"/></svg>Chat</button>
+      <button class="nav-item" data-view="discover"><svg><use href="#i-compass"/></svg>Discover Models</button>
+    </nav>
+
+    <div class="section-label">
+      <span>Your Models</span>
+      <button class="icon-btn tiny" id="addLocalBtn" title="Add a model folder from this Mac"><svg><use href="#i-plus"/></svg></button>
+    </div>
+    <div class="model-list" id="modelList"></div>
+
+    <div class="sidebar-foot">
+      <button class="nav-item" id="settingsBtn"><svg><use href="#i-gear"/></svg>Settings<kbd>⌘,</kbd></button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Chat view -->
+    <section class="view active" id="view-chat">
+      <header class="header pywebview-drag-region">
+        <h1 class="pywebview-drag-region">Chat</h1>
+        <div class="header-actions">
+          <div class="pill" id="modelPill"><span class="dot"></span><span id="modelPillText">No model</span></div>
+          <button class="icon-btn glass-btn" id="ejectBtn" title="Unload model"><svg><use href="#i-eject"/></svg></button>
+          <button class="icon-btn glass-btn" id="newChatBtn" title="New chat (⌘N)"><svg><use href="#i-compose"/></svg></button>
+        </div>
+      </header>
+
+      <div class="chat-scroll" id="chatScroll">
+        <div class="chat" id="chat"></div>
+        <div class="empty" id="chatEmpty">
+          <img src="icon.png" alt="" class="empty-icon">
+          <h2>Run big language models on your Mac</h2>
+          <p id="emptyText">Pick a model from <b>Your Models</b> to start chatting, or find a new one.</p>
+          <div class="empty-actions" id="emptyActions"></div>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="composer glass">
+          <textarea id="input" rows="1" placeholder="Message AirLLM…" spellcheck="true"></textarea>
+          <button class="send-btn" id="sendBtn" title="Send"><svg><use href="#i-up"/></svg></button>
+        </div>
+        <div class="composer-hint" id="composerHint">Each word takes a moment. AirLLM streams the model from disk, layer by layer.</div>
+      </div>
+    </section>
+
+    <!-- Discover view -->
+    <section class="view" id="view-discover">
+      <header class="header pywebview-drag-region">
+        <h1 class="pywebview-drag-region">Discover</h1>
+        <div class="header-actions">
+          <label class="search glass">
+            <svg><use href="#i-search"/></svg>
+            <input id="searchInput" type="search" placeholder="Search Hugging Face models" spellcheck="false">
+          </label>
+        </div>
+      </header>
+      <div class="toolbar">
+        <div class="segmented" id="sortSeg">
+          <button data-sort="downloads" class="on">Most downloaded</button>
+          <button data-sort="likes">Most liked</button>
+          <button data-sort="trending_score">Trending</button>
+          <button data-sort="last_modified">Recent</button>
+        </div>
+        <label class="switch-row" title="Hide models that won't run with AirLLM on Mac, are over your download limit, or won't fit in your free disk space"><span>Compatible only</span><input type="checkbox" id="compatOnly" class="switch" checked></label>
+      </div>
+      <div class="discover-scroll">
+        <div class="note glass" id="discoverNote">
+          <svg><use href="#i-info"/></svg>
+          <span>On a Mac, AirLLM runs <b>Llama-architecture</b> models with standard settings. <b>Compatible only</b> shows models verified to run here that also fit <span id="limitNote">your free disk space</span>. Gated models (like Meta's) can only be checked after you add a Hugging Face token in Settings.</span>
+        </div>
+        <div class="grid" id="results"></div>
+        <div class="loading-row" id="resultsLoading"><span class="spinner"></span>Searching Hugging Face…</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Model detail sheet -->
+<div class="scrim" id="detailScrim">
+  <div class="sheet detail glass-strong" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="sheet-head">
+      <div class="d-title-wrap">
+        <div class="d-org" id="dOrg"></div>
+        <h2 id="dTitle"></h2>
+      </div>
+      <button class="icon-btn glass-btn" data-close title="Close"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="d-stats" id="dStats"></div>
+    <div class="d-compat" id="dCompat"></div>
+    <div class="d-actions" id="dActions"></div>
+    <div class="progress" id="dProgress" hidden>
+      <div class="progress-bar"><div class="progress-fill" id="dProgressFill"></div></div>
+      <div class="progress-text" id="dProgressText"></div>
+    </div>
+    <div class="readme" id="dReadme"></div>
+  </div>
+</div>
+
+<!-- Settings sheet -->
+<div class="scrim" id="settingsScrim">
+  <div class="sheet settings glass-strong" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+    <div class="sheet-head">
+      <h2 id="sTitle">Settings</h2>
+      <button class="icon-btn glass-btn" data-close title="Close"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="settings-body">
+      <nav class="settings-tabs" id="settingsTabs">
+        <button data-tab="general" class="on"><svg><use href="#i-gear"/></svg>General</button>
+        <button data-tab="models"><svg><use href="#i-cpu"/></svg>Models</button>
+        <button data-tab="hf"><svg><use href="#i-lock"/></svg>Hugging Face</button>
+        <button data-tab="about"><svg><use href="#i-info"/></svg>About</button>
+      </nav>
+
+      <div class="settings-pane on" data-pane="general">
+        <div class="group">
+          <div class="row">
+            <div><div class="row-title">Appearance</div></div>
+            <div class="segmented small" id="appearanceSeg">
+              <button data-v="system">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button>
+            </div>
+          </div>
+          <div class="row">
+            <div><div class="row-title">Reduce transparency</div><div class="row-sub">Use solid backgrounds instead of glass.</div></div>
+            <input type="checkbox" class="switch" id="setReduce">
+          </div>
+          <div class="row">
+            <div><div class="row-title">Send message with</div></div>
+            <div class="segmented small" id="sendKeySeg">
+              <button data-v="enter">Return</button><button data-v="cmd-enter">⌘ Return</button>
+            </div>
+          </div>
+        </div>
+        <div class="group">
+          <div class="row">
+            <div><div class="row-title">Maximum reply length</div><div class="row-sub">Tokens per reply. Each one takes about 1–2 seconds.</div></div>
+            <div class="stepper"><input type="number" id="setMaxTokens" min="1" max="2048"><span>tokens</span></div>
+          </div>
+          <div class="row">
+            <div><div class="row-title">Conversation memory</div><div class="row-sub">Older messages are dropped past this many tokens.</div></div>
+            <div class="stepper"><input type="number" id="setContext" min="128" max="4096" step="128"><span>tokens</span></div>
+          </div>
+          <div class="row">
+            <div><div class="row-title">Reload last model on launch</div></div>
+            <input type="checkbox" class="switch" id="setAutoload">
+          </div>
+        </div>
+        <div class="group">
+          <div class="row col">
+            <div><div class="row-title">System prompt</div><div class="row-sub">Optional instructions sent before every chat.</div></div>
+            <textarea id="setSystem" rows="3" placeholder="You are a helpful assistant."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-pane" data-pane="models">
+        <div class="group">
+          <div class="row">
+            <div><div class="row-title">Limit download size</div><div class="row-sub">Block downloads of models larger than a size you choose. Free disk space is always checked.</div></div>
+            <input type="checkbox" class="switch" id="setLimitOn">
+          </div>
+          <div class="row" id="limitRow">
+            <div><div class="row-title">Maximum model size</div><div class="row-sub">Models larger than this can't be downloaded.</div></div>
+            <div class="stepper"><input type="number" id="setLimit" min="1" max="100000"><span>GB</span></div>
+          </div>
+          <div class="row">
+            <div class="grow"><div class="row-title">Storage</div><div class="row-sub mono" id="cachePath"></div></div>
+            <button class="btn glass-btn" id="revealCache"><svg><use href="#i-folder"/></svg>Show in Finder</button>
+          </div>
+          <div class="row">
+            <div><div class="row-title">Free disk space</div></div>
+            <div class="row-value" id="freeSpace"></div>
+          </div>
+        </div>
+        <div class="group-title">Installed models</div>
+        <div class="group" id="installedList"></div>
+      </div>
+
+      <div class="settings-pane" data-pane="hf">
+        <div class="group">
+          <div class="row">
+            <div class="grow"><div class="row-title">Account</div><div class="row-sub" id="hfStatus">Checking…</div></div>
+            <button class="btn glass-btn" id="hfSignOut" hidden>Sign Out</button>
+          </div>
+          <div class="row col" id="hfTokenRow">
+            <div><div class="row-title">Access token</div><div class="row-sub">Only needed for gated models (like Meta's). Create a <b>Read</b> token at huggingface.co → Settings → Access Tokens.</div></div>
+            <div class="token-row">
+              <input type="password" id="hfToken" placeholder="hf_…" autocomplete="off" spellcheck="false">
+              <button class="btn primary" id="hfSave">Sign In</button>
+            </div>
+            <button class="link" id="hfOpenTokens">Open huggingface.co/settings/tokens<svg><use href="#i-external"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-pane" data-pane="about">
+        <div class="about">
+          <img src="icon.png" alt="" class="about-icon">
+          <h3>AirLLM</h3>
+          <p class="row-sub" id="aboutVersion"></p>
+          <p>AirLLM runs large language models on modest hardware by loading the model one layer at a time from disk. It's slow but memory-light.</p>
+          <div class="group left">
+            <div class="row"><div><div class="row-title">Mac engine</div><div class="row-sub">MLX. Llama-architecture models with standard RoPE settings, no tied embeddings, no pre-quantized weights.</div></div></div>
+            <div class="row"><div class="grow"><div class="row-title">Log file</div><div class="row-sub mono" id="logPath"></div></div><button class="btn glass-btn" id="revealLog">Show</button></div>
+            <div class="row"><div class="grow"><div class="row-title">AirLLM project</div><div class="row-sub">github.com/lyogavin/airllm</div></div><button class="btn glass-btn" id="openProject"><svg><use href="#i-external"/></svg>Open</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm dialog -->
+<div class="scrim" id="confirmScrim">
+  <div class="sheet confirm glass-strong" role="alertdialog" aria-modal="true" aria-labelledby="cTitle">
+    <img src="icon.png" alt="" class="confirm-icon">
+    <h3 id="cTitle"></h3>
+    <p id="cText"></p>
+    <div class="confirm-actions">
+      <button class="btn glass-btn" id="cCancel">Cancel</button>
+      <button class="btn danger" id="cOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
